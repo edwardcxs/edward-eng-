@@ -188,39 +188,39 @@ export default function SubjectFundamentalsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/50 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-5 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="subject-modal-title"
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-[740px] bg-white dark:bg-[#0A0F1E] border ${palette.border} text-[#0A0A0A] dark:text-[#F1F5F9] shadow-2xl my-auto max-h-[90dvh] overflow-y-auto`}
+        className={`w-full max-w-[360px] sm:max-w-[740px] bg-white dark:bg-[#0A0F1E] border ${palette.border} text-[#0A0A0A] dark:text-[#F1F5F9] shadow-2xl my-auto max-h-[78dvh] sm:max-h-[90dvh] overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className={`px-3.5 sm:px-6 py-3.5 sm:py-5 border-b border-[#E4E4E7] dark:border-[#1E293B] ${palette.headerBg} flex items-start justify-between gap-3 sm:gap-4`}>
-          <div className="flex items-start gap-3 min-w-0">
+        <div className={`px-3 sm:px-6 py-2.5 sm:py-5 border-b border-[#E4E4E7] dark:border-[#1E293B] ${palette.headerBg} flex items-start justify-between gap-2.5 sm:gap-4`}>
+          <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
             <div
-              className={`w-10 h-10 sm:w-11 sm:h-11 border ${palette.iconBox} ${palette.accentText} flex items-center justify-center shrink-0 mt-0.5`}
+              className={`w-8 h-8 sm:w-11 sm:h-11 border ${palette.iconBox} ${palette.accentText} flex items-center justify-center shrink-0 mt-0.5`}
               aria-hidden="true"
             >
-              {details ? renderSubjectIcon(details.subjectIcon, 'w-5 h-5') : <BookOpen className="w-5 h-5" />}
+              {details ? renderSubjectIcon(details.subjectIcon, 'w-4 h-4 sm:w-5 sm:h-5') : <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />}
             </div>
 
             <div className="min-w-0">
-              <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-console text-[11px] ${palette.accentText}`}>
+              <div className={`flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5 font-mono-console text-[10px] sm:text-[11px] ${palette.accentText}`}>
                 <span>Core {subject.index}</span>
                 <span className="opacity-45" aria-hidden="true">·</span>
                 <span>{subject.track}</span>
               </div>
               <h3
                 id="subject-modal-title"
-                className="font-display-walsheim text-[19px] sm:text-[24px] font-medium tracking-[-0.025em] text-[#0A0A0A] dark:text-[#F1F5F9] leading-tight mt-0.5"
+                className="font-display-walsheim text-[15.5px] sm:text-[24px] font-medium tracking-[-0.025em] text-[#0A0A0A] dark:text-[#F1F5F9] leading-tight mt-0.5"
               >
                 {subject.name}
               </h3>
-              <p className="mt-1.5 text-[12.5px] sm:text-[13px] leading-[1.5] text-[#3F3F46] dark:text-[#CBD5E1]">
+              <p className="mt-1 sm:mt-1.5 text-[11.5px] sm:text-[13px] leading-[1.4] sm:leading-[1.5] text-[#3F3F46] dark:text-[#CBD5E1]">
                 {subject.summary}
               </p>
             </div>
@@ -230,47 +230,47 @@ export default function SubjectFundamentalsModal({
             type="button"
             onClick={onClose}
             aria-label="Close subject fundamentals popup"
-            className="w-10 h-10 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0C1324] flex items-center justify-center text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer shrink-0"
+            className="w-8 h-8 sm:w-10 sm:h-10 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0C1324] flex items-center justify-center text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
 
         {/* Core Formula / Invariant Banner */}
         {details && (
-          <div className="px-3.5 sm:px-6 py-2.5 bg-[#FAFAFA] dark:bg-[#070B16] border-b border-[#E4E4E7] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 font-mono-console text-[11px] sm:text-[11.5px]">
-            <div className="flex items-center gap-2 text-[#52525B] dark:text-[#94A3B8] min-w-0">
-              <Activity className={`w-3.5 h-3.5 shrink-0 ${palette.accentText}`} />
+          <div className="px-3 sm:px-6 py-1.5 sm:py-2.5 bg-[#FAFAFA] dark:bg-[#070B16] border-b border-[#E4E4E7] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 font-mono-console text-[10px] sm:text-[11.5px]">
+            <div className="flex items-center gap-1.5 sm:gap-2 text-[#52525B] dark:text-[#94A3B8] min-w-0">
+              <Activity className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${palette.accentText}`} />
               <span className="text-[#0A0A0A] dark:text-[#F1F5F9] font-medium break-words">
                 {details.coreInvariant}
               </span>
             </div>
-            <span className="text-[10.5px] text-[#6B7280] dark:text-[#94A3B8] shrink-0">
+            <span className="hidden sm:inline text-[10.5px] text-[#6B7280] dark:text-[#94A3B8] shrink-0">
               Basic Fundamentals
             </span>
           </div>
         )}
 
         {/* 4 Basic Fundamentals Cards with Icons */}
-        <div className="p-3.5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="p-3 sm:p-6 space-y-2.5 sm:space-y-5">
           {details && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3">
               {details.fundamentals.map((item) => (
                 <div
                   key={item.title}
-                  className="border border-[#E4E4E7] dark:border-[#1E293B] bg-[#FAFAFA] dark:bg-[#070B16] p-3 sm:p-4 flex items-start gap-3"
+                  className="border border-[#E4E4E7] dark:border-[#1E293B] bg-[#FAFAFA] dark:bg-[#070B16] p-2.5 sm:p-4 flex items-start gap-2 sm:gap-3"
                 >
                   <div
-                    className={`w-8 h-8 border ${palette.iconBox} ${palette.accentText} flex items-center justify-center shrink-0 mt-0.5`}
+                    className={`w-6 h-6 sm:w-8 sm:h-8 border ${palette.iconBox} ${palette.accentText} flex items-center justify-center shrink-0 mt-0.5`}
                     aria-hidden="true"
                   >
-                    {renderFundamentalIcon(item.icon, 'w-4 h-4')}
+                    {renderFundamentalIcon(item.icon, 'w-3.5 h-3.5 sm:w-4 sm:h-4')}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[13px] font-medium text-[#0A0A0A] dark:text-[#F1F5F9] leading-snug">
+                    <div className="text-[12px] sm:text-[13px] font-medium text-[#0A0A0A] dark:text-[#F1F5F9] leading-snug">
                       {item.title}
                     </div>
-                    <p className="mt-1 text-[12.5px] leading-[1.5] text-[#52525B] dark:text-[#94A3B8]">
+                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-[12.5px] leading-[1.4] sm:leading-[1.5] text-[#52525B] dark:text-[#94A3B8]">
                       {item.detail}
                     </p>
                   </div>
@@ -280,7 +280,7 @@ export default function SubjectFundamentalsModal({
           )}
 
           {/* Syllabus Focus Topics */}
-          <div className="border-t border-[#E4E4E7] dark:border-[#1E293B] pt-3.5 sm:pt-4 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1.5 font-mono-console text-[11px] sm:text-[11.5px]">
+          <div className="border-t border-[#E4E4E7] dark:border-[#1E293B] pt-2.5 sm:pt-4 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 font-mono-console text-[10px] sm:text-[11.5px]">
             <span className="text-[#6B7280] dark:text-[#94A3B8]">Core Topics:</span>
             {subject.concepts.map((concept, idx) => (
               <span key={concept} className="text-[#0A0A0A] dark:text-[#E2E8F0]">
@@ -292,13 +292,13 @@ export default function SubjectFundamentalsModal({
         </div>
 
         {/* Modal Footer Prev / Next Subject Navigation */}
-        <div className="px-3.5 sm:px-6 py-3 bg-[#FAFAFA] dark:bg-[#070B16] border-t border-[#E4E4E7] dark:border-[#1E293B] flex items-center justify-between gap-2 sm:gap-3 font-mono-console text-[11.5px]">
-          <div className="flex items-center gap-2">
+        <div className="px-3 sm:px-6 py-2 sm:py-3 bg-[#FAFAFA] dark:bg-[#070B16] border-t border-[#E4E4E7] dark:border-[#1E293B] flex items-center justify-between gap-2 sm:gap-3 font-mono-console text-[11px] sm:text-[11.5px]">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {onPrev && (
               <button
                 type="button"
                 onClick={onPrev}
-                className="inline-flex items-center gap-1 px-3 sm:px-2.5 min-h-[40px] sm:min-h-0 sm:h-8 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0A0F1E] text-[#52525B] dark:text-[#CBD5E1] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[32px] sm:min-h-0 sm:h-8 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0A0F1E] text-[#52525B] dark:text-[#CBD5E1] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span className="sm:hidden">Prev</span>
@@ -309,7 +309,7 @@ export default function SubjectFundamentalsModal({
               <button
                 type="button"
                 onClick={onNext}
-                className="inline-flex items-center gap-1 px-3 sm:px-2.5 min-h-[40px] sm:min-h-0 sm:h-8 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0A0F1E] text-[#52525B] dark:text-[#CBD5E1] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[32px] sm:min-h-0 sm:h-8 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0A0F1E] text-[#52525B] dark:text-[#CBD5E1] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer"
               >
                 <span className="sm:hidden">Next</span>
                 <span className="hidden sm:inline">Next Subject</span>
@@ -321,7 +321,7 @@ export default function SubjectFundamentalsModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 sm:px-3 min-h-[40px] sm:min-h-0 sm:h-8 bg-[#0A0A0A] dark:bg-[#F1F5F9] text-white dark:text-[#050811] font-medium cursor-pointer hover:opacity-85 transition-opacity"
+            className="px-3 min-h-[32px] sm:min-h-0 sm:h-8 bg-[#0A0A0A] dark:bg-[#F1F5F9] text-white dark:text-[#050811] font-medium cursor-pointer hover:opacity-85 transition-opacity"
           >
             Done
           </button>

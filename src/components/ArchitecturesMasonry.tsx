@@ -316,20 +316,20 @@ export default function ArchitecturesMasonry() {
       {/* Compact Project Deep-Dive Modal */}
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/45 dark:bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="w-full max-w-[640px] bg-white dark:bg-[#0A0F1E] border border-[#0077E6] dark:border-[#38BDF8] text-[#0A0A0A] dark:text-[#F1F5F9] shadow-xl my-auto max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto"
+            className="w-full max-w-[360px] sm:max-w-[640px] bg-white dark:bg-[#0A0F1E] border border-[#0077E6] dark:border-[#38BDF8] text-[#0A0A0A] dark:text-[#F1F5F9] shadow-xl my-auto max-h-[78dvh] sm:max-h-[84dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 bg-[#FAFAFA] dark:bg-[#070B16] border-b border-[#E4E4E7] dark:border-[#1E293B] px-3.5 sm:px-5 py-3 flex items-start justify-between gap-3">
+            <div className="sticky top-0 z-10 bg-[#FAFAFA] dark:bg-[#070B16] border-b border-[#E4E4E7] dark:border-[#1E293B] px-3 sm:px-5 py-2.5 sm:py-3 flex items-start justify-between gap-2.5 sm:gap-3">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono-console text-[#52525B] dark:text-[#94A3B8]">
+                <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] font-mono-console text-[#52525B] dark:text-[#94A3B8]">
                   <span className="text-[#0066CC] dark:text-[#38BDF8] font-medium">{activeProject.subject}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeProject.courseContext}</span>
@@ -338,7 +338,7 @@ export default function ArchitecturesMasonry() {
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="mt-1 font-display-walsheim text-[18px] sm:text-[21px] font-medium tracking-[-0.025em] text-[#0A0A0A] dark:text-[#F1F5F9] leading-[1.2]"
+                  className="mt-0.5 sm:mt-1 font-display-walsheim text-[15.5px] sm:text-[21px] font-medium tracking-[-0.025em] text-[#0A0A0A] dark:text-[#F1F5F9] leading-[1.2]"
                 >
                   {activeProject.title}
                 </h3>
@@ -348,20 +348,20 @@ export default function ArchitecturesMasonry() {
                 type="button"
                 onClick={() => setActiveProject(null)}
                 aria-label="Close project deep-dive"
-                className="w-10 h-10 sm:w-9 sm:h-9 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0C1324] flex items-center justify-center text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] hover:border-[#0A0A0A] dark:hover:border-[#38BDF8] cursor-pointer shrink-0"
+                className="w-8 h-8 sm:w-9 sm:h-9 border border-[#D4D4D8] dark:border-[#1E293B] bg-white dark:bg-[#0C1324] flex items-center justify-center text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] hover:border-[#0A0A0A] dark:hover:border-[#38BDF8] cursor-pointer shrink-0"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="p-4 sm:p-5 space-y-4 sm:space-y-5">
+            <div className="p-3 sm:p-5 space-y-3 sm:space-y-5">
               {/* Outcomes Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[#E4E4E7] dark:border-[#1E293B]">
                 {activeProject.outcomes.map((o) => (
-                  <div key={o.label} className="min-w-0 border-r border-b border-[#E4E4E7] dark:border-[#1E293B] bg-[#FAFAFA] dark:bg-[#070B16] p-2.5 sm:p-3">
-                    <div className="text-[10.5px] font-mono-console text-[#6B7280] dark:text-[#94A3B8]">{o.label}</div>
-                    <div className="mt-1 font-display-walsheim text-[16px] sm:text-[18px] font-medium text-[#0A0A0A] dark:text-[#F1F5F9] tabular-nums">
+                  <div key={o.label} className="min-w-0 border-r border-b border-[#E4E4E7] dark:border-[#1E293B] bg-[#FAFAFA] dark:bg-[#070B16] p-2 sm:p-3">
+                    <div className="text-[9.5px] sm:text-[10.5px] font-mono-console text-[#6B7280] dark:text-[#94A3B8]">{o.label}</div>
+                    <div className="mt-0.5 sm:mt-1 font-display-walsheim text-[13.5px] sm:text-[18px] font-medium text-[#0A0A0A] dark:text-[#F1F5F9] tabular-nums">
                       {o.value}
                     </div>
                   </div>
@@ -369,14 +369,14 @@ export default function ArchitecturesMasonry() {
               </div>
 
               {/* Constraints & Implementation */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
                 <div className="min-w-0">
-                  <h4 className="text-[11.5px] font-mono-console text-[#6B7280] dark:text-[#94A3B8] mb-2">
+                  <h4 className="text-[10.5px] sm:text-[11.5px] font-mono-console text-[#6B7280] dark:text-[#94A3B8] mb-1.5 sm:mb-2">
                     Problem Constraints
                   </h4>
-                  <ul className="space-y-1.5 text-[12.5px] leading-[1.5] text-[#3F3F46] dark:text-[#CBD5E1]">
+                  <ul className="space-y-1 sm:space-y-1.5 text-[11.5px] sm:text-[12.5px] leading-[1.4] sm:leading-[1.5] text-[#3F3F46] dark:text-[#CBD5E1]">
                     {activeProject.constraints.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                      <li key={item} className="flex items-start gap-1.5 sm:gap-2">
                         <span className="text-[#A1A1AA] dark:text-[#64748B] font-mono-console shrink-0" aria-hidden="true">
                           —
                         </span>
@@ -387,12 +387,12 @@ export default function ArchitecturesMasonry() {
                 </div>
 
                 <div className="min-w-0">
-                  <h4 className="text-[11.5px] font-mono-console text-[#0066CC] dark:text-[#38BDF8] mb-2">
+                  <h4 className="text-[10.5px] sm:text-[11.5px] font-mono-console text-[#0066CC] dark:text-[#38BDF8] mb-1.5 sm:mb-2">
                     Engineering Implementation
                   </h4>
-                  <ul className="space-y-1.5 text-[12.5px] leading-[1.5] text-[#0A0A0A] dark:text-[#F1F5F9]">
+                  <ul className="space-y-1 sm:space-y-1.5 text-[11.5px] sm:text-[12.5px] leading-[1.4] sm:leading-[1.5] text-[#0A0A0A] dark:text-[#F1F5F9]">
                     {activeProject.implementationNotes.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                      <li key={item} className="flex items-start gap-1.5 sm:gap-2">
                         <span className="text-[#0066CC] dark:text-[#38BDF8] font-mono-console shrink-0" aria-hidden="true">
                           +
                         </span>
@@ -405,36 +405,36 @@ export default function ArchitecturesMasonry() {
 
               {/* Source Excerpt */}
               <div className="min-w-0 border border-[#E4E4E7] dark:border-[#1E293B] bg-[#FAFAFA] dark:bg-[#070B16]">
-                <div className="px-3 py-2 border-b border-[#E4E4E7] dark:border-[#1E293B] bg-[#F4F4F5] dark:bg-[#0C1324] flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-console text-[11px] text-[#52525B] dark:text-[#94A3B8] truncate">
+                <div className="px-2.5 sm:px-3 py-1.5 sm:py-2 border-b border-[#E4E4E7] dark:border-[#1E293B] bg-[#F4F4F5] dark:bg-[#0C1324] flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-console text-[10px] sm:text-[11px] text-[#52525B] dark:text-[#94A3B8] truncate">
                     {activeProject.codeTitle}
                   </span>
                   <button
                     type="button"
                     onClick={() => copySnippet(activeProject.codeSnippet)}
-                    className="inline-flex items-center gap-1.5 px-2.5 min-h-[34px] sm:min-h-0 text-[11px] font-mono-console text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] font-mono-console text-[#52525B] dark:text-[#94A3B8] hover:text-[#0A0A0A] dark:hover:text-[#F1F5F9] cursor-pointer shrink-0"
                   >
                     {copiedCode ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#047857] dark:text-[#34D399]" />
+                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#047857] dark:text-[#34D399]" />
                         <span className="text-[#047857] dark:text-[#34D399] font-medium">Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                         <span>Copy Code</span>
                       </>
                     )}
                   </button>
                 </div>
-                <pre className="p-3 font-mono-console text-[11px] leading-[1.55] text-[#18181B] dark:text-[#E2E8F0] overflow-auto max-h-[210px]">
+                <pre className="p-2.5 sm:p-3 font-mono-console text-[10px] sm:text-[11px] leading-[1.45] sm:leading-[1.55] text-[#18181B] dark:text-[#E2E8F0] overflow-auto max-h-[140px] sm:max-h-[210px]">
                   <code>{activeProject.codeSnippet}</code>
                 </pre>
               </div>
 
               {/* Tech Stack (Unboxed typographic list) */}
-              <div className="pt-2.5 border-t border-[#E4E4E7] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
-                <div className="text-[11.5px] font-mono-console text-[#52525B] dark:text-[#94A3B8]">
+              <div className="pt-2 sm:pt-2.5 border-t border-[#E4E4E7] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                <div className="text-[10.5px] sm:text-[11.5px] font-mono-console text-[#52525B] dark:text-[#94A3B8]">
                   Stack:{' '}
                   <span className="text-[#0A0A0A] dark:text-[#F1F5F9]">
                     {activeProject.stack.join(' · ')}
@@ -443,7 +443,7 @@ export default function ArchitecturesMasonry() {
                 <button
                   type="button"
                   onClick={() => setActiveProject(null)}
-                  className="bg-[#0A0A0A] dark:bg-[#38BDF8] text-white dark:text-[#050811] rounded-[8px] min-h-[40px] sm:min-h-0 sm:h-[30px] px-4 sm:px-3 text-[12px] font-medium hover:opacity-85 cursor-pointer"
+                  className="bg-[#0A0A0A] dark:bg-[#38BDF8] text-white dark:text-[#050811] rounded-[8px] min-h-[32px] sm:min-h-0 sm:h-[30px] px-3 text-[11px] sm:text-[12px] font-medium hover:opacity-85 cursor-pointer"
                 >
                   Done
                 </button>
